@@ -1,0 +1,1 @@
+- `skos.models`: an unknown role that falls back to a `sk-auto` default now auto-degrades to `sk-default`, instead of landing on the gateway-only `auto` marker and returning an empty backend.
