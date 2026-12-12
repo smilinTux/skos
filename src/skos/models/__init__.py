@@ -168,6 +168,11 @@ class Registry:
                 file=sys.stderr,
             )
             backend_name = self._target_to_backend_name(self.default_role)
+            # The default role may itself be the gateway-only sk-auto marker.
+            # Apply the same auto-degrade as above, or a fallback from an unknown
+            # role lands on the un-routable "auto" and returns an empty backend.
+            if self.default_role == "sk-auto" or backend_name == "auto":
+                backend_name = self._target_to_backend_name("sk-default")
 
         if backend_name is None or backend_name not in self.backends:
             # Registry is broken enough that even the default role has no backend.
