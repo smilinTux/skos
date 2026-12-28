@@ -20,7 +20,7 @@
 #   defaults  the fallback role used when no role/context/service is given.
 #
 #   PRECEDENCE:  context  >  service  >  role  >  default
-#     - context  = exact key match in `contexts` (e.g. "chat:dr-chiro-group")
+#     - context  = exact key match in `contexts` (e.g. "chat:client-group")
 #     - service  = key "service:<name>" match in `contexts`
 #     - role     = the requested logical role (e.g. "sk-vision")
 #     - default  = defaults.role
@@ -84,7 +84,7 @@ roles:
 contexts:
   # service:skingest.vision: sk-vision   # skingest OCR pins the VL model
   # job:wiki-synth: sk-synth             # nightly wiki synthesis uses the synth role
-  # chat:dr-chiro-group: sk-vision       # this group chat needs image understanding
+  # chat:client-group: sk-vision       # this group chat needs image understanding
   # agent:jarvis: sk-default             # per-agent override
   # chat:12345: opus                     # a specific chat pinned to a concrete backend
 

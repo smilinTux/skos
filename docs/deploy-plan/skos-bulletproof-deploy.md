@@ -46,7 +46,7 @@ Concretely, skos is bulletproof when all of the following hold:
 | # | Severity | Area | Gap |
 |---|----------|------|-----|
 | 1 | critical | secrets | GOG keyring password value committed in 4 tracked files in a PUBLIC repo (gtd-triage.sh:16, status.py:19, mail.py:35, gtd-ingest-SOP.md:127) and inlined in the live crontab. Guards OAuth tokens for 5 Gmail accounts. Needs rotation plus history scrub, not just removal. |
-| 2 | high | secrets/PII | 5 personal Gmail addresses, Telegram chat id 1594678363, LAN and tailnet IPs (incl. mail.py:74 hardcoding 100.81.238.58 as the LLM default) committed across source, example registry, and SOP. |
+| 2 | high | secrets/PII | 5 personal Gmail addresses, a Telegram chat id, LAN and tailnet IPs (incl. mail.py:74 hardcoding 100.81.238.58 as the LLM default) committed across source, example registry, and SOP. |
 | 3 | high | CI | Only CI run ever is red; ci.yml triggers only on main so feature branches never run CI; blocking ruff select fails with 26 errors right now; no branch protection value until fixed. |
 | 4 | high | GTD store durability | Non-atomic `_save()`, error-swallowing `_load()` that returns `[]`, two-save `upsert()` move, and 3 racing writers (skos sink, sk-cron-run.sh inline Python, skcapstone gtd_tools). One bad write silently wipes a list and Syncthing propagates the wipe. |
 | 5 | high | backup | No backup of GTD store, cron ledger, or model registry. Syncthing is replication, not backup. skbackup capability recorded as "planned" only, never materialized. |

@@ -8,11 +8,11 @@ def test_telegram_parser_extracts_id_and_text():
     tbl = (
         "┃ ID  ┃ Date ┃ Sender ┃ Text ┃\n"
         "│ 700 │ d │ dave │ normal message │\n"
-        "│ 701 │ d │ dave │ todo: call Dave Rich │\n"
+        "│ 701 │ d │ dave │ todo: call Alex Smith │\n"
     )
     rows = T._parse_poll(tbl)
     assert ("700", "normal message") in rows
-    assert ("701", "todo: call Dave Rich") in rows
+    assert ("701", "todo: call Alex Smith") in rows
 
 
 def test_telegram_parser_joins_wrapped_continuation():

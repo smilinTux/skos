@@ -42,7 +42,7 @@ sk-vision  -> qwen-vl    sk-embed -> mxbai
 context  >  service  >  role  >  default
 ```
 
-- **context**: exact key match in `contexts` (e.g. `chat:dr-chiro-group`)
+- **context**: exact key match in `contexts` (e.g. `chat:client-group`)
 - **service**: key `service:<name>` match in `contexts` (e.g. `service:skingest.vision`)
 - **role**: the logical role the caller asked for (e.g. `sk-vision`)
 - **default**: `defaults.role`
@@ -91,7 +91,7 @@ backend), edit `roles.sk-synth: <backend>`.
 Use the CLI. This writes the `contexts:` block:
 
 ```bash
-skmodels set chat:dr-chiro-group sk-vision     # this group chat now uses the VL model
+skmodels set chat:client-group sk-vision     # this group chat now uses the VL model
 skmodels set job:wiki-synth      sk-synth      # a batch job pinned to the synth role
 skmodels set service:skingest.vision sk-vision # a service pinned to a role
 skmodels set chat:12345 opus                   # pin one chat to a concrete backend
@@ -100,7 +100,7 @@ skmodels set chat:12345 opus                   # pin one chat to a concrete back
 Resolve with the matching selector:
 
 ```bash
-skmodels resolve --context chat:dr-chiro-group
+skmodels resolve --context chat:client-group
 skmodels resolve --service skingest.vision
 skmodels resolve --role sk-synth
 ```
@@ -121,7 +121,7 @@ skmodels resolve --role sk-synth
 from skos.models import resolve, load_registry, list_roles, set_context
 
 b = resolve(role="sk-vision")            # Backend(url, model, ctx, vision, kind)
-b = resolve(context="chat:dr-chiro-group")
+b = resolve(context="chat:client-group")
 b = resolve(service="skingest.vision")   # looks up contexts["service:skingest.vision"]
 b.url; b.model; b.ctx; b.vision; b.kind
 ```

@@ -107,7 +107,7 @@ def worker(tmp_path, objs=None, someday=None, proposer=None):
 
     def prop(summary, notes, name, due):
         calls.append(summary)
-        return ["Lumina: look up the renewal fee", "Call the DMV", "Ask Casey to drop it off"]
+        return ["Lumina: look up the renewal fee", "Call the DMV", "Ask Alex to drop it off"]
 
     dav = FakeDav({L: {"name": "GTD Next (chef)", "objs": {T: mk()} if objs is None else objs},
                    S: {"name": "GTD Someday (chef)", "objs": someday or {}}})
@@ -239,7 +239,7 @@ def test_go_n_without_options_generates_first(tmp_path):
     w, dav, h, calls = worker(tmp_path, objs={T: mk(summary="go 3 Renew car registration")})
     w.cycle()
     assert calls == ["Renew car registration"]
-    assert "Chosen next step: Ask Casey to drop it off" in h.started[0][1]
+    assert "Chosen next step: Ask Alex to drop it off" in h.started[0][1]
 
 
 def test_step_done_but_task_not_refreshes_options_with_progress(tmp_path):
