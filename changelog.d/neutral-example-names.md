@@ -1,0 +1,1 @@
+- Examples in the docs, comments and tests use neutral names.
