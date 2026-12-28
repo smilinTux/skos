@@ -6,7 +6,7 @@ Subcommands:
   resolve [--role R] [--context C] [--service S]
                                 print url + model (precedence context>service>role>default)
   set <context-key> <role|backend>
-                                the TOGGLE (e.g. skmodels set chat:dr-chiro-group sk-vision)
+                                the TOGGLE (e.g. skmodels set chat:client-group sk-vision)
   test <role>                   curl the backend and report up/down
   rank <role>                   ask the gateway to rank candidates for a registry role
   suggest --need ... --ctx ... --tier ...

@@ -13,7 +13,7 @@ Resolution precedence:  context  >  service  >  role  >  default
 Public API:
     from skos.models import resolve, load_registry
     b = resolve(role="sk-vision")          # -> Backend(url, model, ctx, vision, kind)
-    b = resolve(context="chat:dr-chiro-group")
+    b = resolve(context="chat:client-group")
     b = resolve(service="skingest.vision")
 
 Keep deps minimal (pyyaml only). Unknown role/context never crashes, it falls
